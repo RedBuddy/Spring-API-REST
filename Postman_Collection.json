@@ -1,0 +1,180 @@
+{
+  "info": {
+    "name": "API REST - Facturación",
+    "description": "Colección completa para probar la API de Facturación",
+    "version": "1.0"
+  },
+  "item": [
+    {
+      "name": "CLIENTES",
+      "item": [
+        {
+          "name": "Crear Cliente",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"codigo\": \"cli-001\", \"nombre\": \"Juan Pérez\"}"
+            },
+            "url": {"raw": "http://localhost:8080/api/clientes", "protocol": "http", "host": ["localhost"], "port": ["8080"], "path": ["api", "clientes"]}
+          }
+        },
+        {
+          "name": "Obtener todos los Clientes",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "http://localhost:8080/api/clientes", "protocol": "http", "host": ["localhost"], "port": ["8080"], "path": ["api", "clientes"]}
+          }
+        },
+        {
+          "name": "Obtener Cliente por ID",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "http://localhost:8080/api/clientes/cli-001", "protocol": "http", "host": ["localhost"], "port": ["8080"], "path": ["api", "clientes", "cli-001"]}
+          }
+        },
+        {
+          "name": "Actualizar Cliente",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"nombre\": \"Juan Pérez Actualizado\"}"
+            },
+            "url": {"raw": "http://localhost:8080/api/clientes/cli-001", "protocol": "http", "host": ["localhost"], "port": ["8080"], "path": ["api", "clientes", "cli-001"]}
+          }
+        },
+        {
+          "name": "Eliminar Cliente",
+          "request": {
+            "method": "DELETE",
+            "url": {"raw": "http://localhost:8080/api/clientes/cli-001", "protocol": "http", "host": ["localhost"], "port": ["8080"], "path": ["api", "clientes", "cli-001"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "VENDEDORES",
+      "item": [
+        {
+          "name": "Crear Vendedor",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"codigo\": \"vnd-001\", \"nombre\": \"Pedro Rodríguez\"}"
+            },
+            "url": {"raw": "http://localhost:8080/api/vendedores", "protocol": "http", "host": ["localhost"], "port": ["8080"], "path": ["api", "vendedores"]}
+          }
+        },
+        {
+          "name": "Obtener todos los Vendedores",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "http://localhost:8080/api/vendedores", "protocol": "http", "host": ["localhost"], "port": ["8080"], "path": ["api", "vendedores"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "ARTÍCULOS",
+      "item": [
+        {
+          "name": "Crear Artículo",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"codigo\": \"art-001\", \"descripcion\": \"Laptop Dell\", \"precio_unitario\": 1500.00}"
+            },
+            "url": {"raw": "http://localhost:8080/api/articulos", "protocol": "http", "host": ["localhost"], "port": ["8080"], "path": ["api", "articulos"]}
+          }
+        },
+        {
+          "name": "Obtener todos los Artículos",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "http://localhost:8080/api/articulos", "protocol": "http", "host": ["localhost"], "port": ["8080"], "path": ["api", "articulos"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "IVAs",
+      "item": [
+        {
+          "name": "Crear IVA",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"codigo\": \"iva-001\", \"descripcion\": \"IVA 21%\", \"porcentaje\": 21.00}"
+            },
+            "url": {"raw": "http://localhost:8080/api/ivas", "protocol": "http", "host": ["localhost"], "port": ["8080"], "path": ["api", "ivas"]}
+          }
+        },
+        {
+          "name": "Obtener todos los IVAs",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "http://localhost:8080/api/ivas", "protocol": "http", "host": ["localhost"], "port": ["8080"], "path": ["api", "ivas"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "FACTURAS",
+      "item": [
+        {
+          "name": "Crear Factura",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"fecha\": \"2026-05-01\", \"cliente_codigo\": \"cli-001\", \"vendedor_codigo\": \"vnd-001\", \"iva_codigo\": \"iva-001\"}"
+            },
+            "url": {"raw": "http://localhost:8080/api/facturas", "protocol": "http", "host": ["localhost"], "port": ["8080"], "path": ["api", "facturas"]}
+          }
+        },
+        {
+          "name": "Obtener todas las Facturas",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "http://localhost:8080/api/facturas", "protocol": "http", "host": ["localhost"], "port": ["8080"], "path": ["api", "facturas"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "DETALLE FACTURAS",
+      "item": [
+        {
+          "name": "Crear Detalle Factura",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"factura_folio\": \"fac-001\", \"articulo_codigo\": \"art-001\", \"cantidad\": 1, \"precio_unitario\": 1500.00}"
+            },
+            "url": {"raw": "http://localhost:8080/api/detalle-facturas", "protocol": "http", "host": ["localhost"], "port": ["8080"], "path": ["api", "detalle-facturas"]}
+          }
+        },
+        {
+          "name": "Obtener todos los Detalles",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "http://localhost:8080/api/detalle-facturas", "protocol": "http", "host": ["localhost"], "port": ["8080"], "path": ["api", "detalle-facturas"]}
+          }
+        }
+      ]
+    }
+  ]
+}
+
